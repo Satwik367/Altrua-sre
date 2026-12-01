@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Shield, ArrowRight, Zap } from 'lucide-react';
+import { API_BASE } from './config';
 
 export default function Login({ onLogin }) {
   const [email, setEmail] = useState('admin@altrua.local');
@@ -17,7 +18,7 @@ export default function Login({ onLogin }) {
       formData.append('username', email);
       formData.append('password', password);
 
-      const res = await fetch("http://localhost:8000/api/v1/auth/login", {
+      const res = await fetch(`${API_BASE}/api/v1/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: formData

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Users, Shield, Plus, Trash2, ShieldAlert } from 'lucide-react';
+import { API_BASE } from './config';
 
 export default function IamRoles({ token }) {
   const [users, setUsers] = useState([]);
@@ -12,7 +13,7 @@ export default function IamRoles({ token }) {
 
   const fetchUsers = async () => {
     try {
-      const res = await fetch("http://localhost:8000/api/v1/users", {
+      const res = await fetch(`${API_BASE}/api/v1/users`, {
         headers: { "Authorization": `Bearer ${token}` }
       });
       if (res.ok) setUsers(await res.json());
@@ -32,7 +33,7 @@ export default function IamRoles({ token }) {
     setError('');
     
     try {
-      const res = await fetch("http://localhost:8000/api/v1/users", {
+      const res = await fetch(`${API_BASE}/api/v1/users`, {
         method: "POST",
         headers: { 
           "Content-Type": "application/json",
@@ -61,7 +62,7 @@ export default function IamRoles({ token }) {
     if (!confirm("Are you sure you want to revoke this user's access?")) return;
     
     try {
-      const res = await fetch(`http://localhost:8000/api/v1/users/${userId}`, {
+      const res = await fetch(`${API_BASE}/api/v1/users/${userId}`, {
         method: "DELETE",
         headers: { "Authorization": `Bearer ${token}` }
       });

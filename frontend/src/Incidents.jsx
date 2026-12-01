@@ -1,7 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import { AlertTriangle, Terminal, CheckCircle, Zap, ShieldAlert, ShieldCheck, Brain, RefreshCw, BookOpen, History } from 'lucide-react';
+import { API_BASE } from './config';
 
-const API = "http://localhost:8000/api/v1";
+const API = `${API_BASE}/api/v1`;
 
 // Plain-language labels for where a recommendation came from
 const SOURCE_LABEL = {

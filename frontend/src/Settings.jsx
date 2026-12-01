@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Settings as SettingsIcon, User, Shield, Bell, Save, CheckCircle } from 'lucide-react';
+import { API_BASE } from './config';
 
 export default function Settings({ token }) {
   const [activeTab, setActiveTab] = useState('profile');
@@ -11,7 +12,7 @@ export default function Settings({ token }) {
 
   // Load the signed-in user's real profile
   useEffect(() => {
-    fetch("http://localhost:8000/api/v1/users/me", { headers: { "Authorization": `Bearer ${token}` } })
+    fetch(`${API_BASE}/api/v1/users/me`, { headers: { "Authorization": `Bearer ${token}` } })
       .then(res => res.ok ? res.json() : Promise.reject())
       .then(data => setProfile({ full_name: data.full_name || '', email: data.email, role: data.role }))
       .catch(() => setError('Could not load your profile'));
@@ -23,7 +24,7 @@ export default function Settings({ token }) {
     setSaved(false);
     setError('');
     try {
-      const res = await fetch("http://localhost:8000/api/v1/users/me", {
+      const res = await fetch(`${API_BASE}/api/v1/users/me`, {
         method: "PATCH",
         headers: { "Authorization": `Bearer ${token}`, "Content-Type": "application/json" },
         body: JSON.stringify({ full_name: profile.full_name })

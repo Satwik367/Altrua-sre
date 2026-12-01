@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Cloud, Key, CheckCircle, Plus, AlertTriangle, Server, ExternalLink } from 'lucide-react';
+import { API_BASE } from './config';
 
 export default function CloudFleet({ token }) {
   const [credentials, setCredentials] = useState([]);
@@ -12,12 +13,12 @@ export default function CloudFleet({ token }) {
 
   const fetchData = async () => {
     try {
-      const credRes = await fetch("http://localhost:8000/api/v1/cloud/credentials", {
+      const credRes = await fetch(`${API_BASE}/api/v1/cloud/credentials`, {
         headers: { "Authorization": `Bearer ${token}` }
       });
       if (credRes.ok) setCredentials(await credRes.json());
       
-      const servRes = await fetch("http://localhost:8000/api/v1/cloud/servers", {
+      const servRes = await fetch(`${API_BASE}/api/v1/cloud/servers`, {
         headers: { "Authorization": `Bearer ${token}` }
       });
       if (servRes.ok) setServers(await servRes.json());
@@ -36,7 +37,7 @@ export default function CloudFleet({ token }) {
     setError('');
     
     try {
-      const res = await fetch("http://localhost:8000/api/v1/cloud/credentials", {
+      const res = await fetch(`${API_BASE}/api/v1/cloud/credentials`, {
         method: "POST",
         headers: { 
           "Content-Type": "application/json",

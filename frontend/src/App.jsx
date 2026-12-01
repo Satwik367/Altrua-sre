@@ -4,6 +4,7 @@ import CloudFleet from './CloudFleet';
 import IamRoles from './IamRoles';
 import Settings from './Settings';
 import Incidents from './Incidents';
+import { API_BASE } from './config';
 import Chaos from './Chaos';
 import Observability from './Observability';
 import { LogOut, LayoutGrid, Terminal, Shield, Settings as SettingsIcon, AlertCircle, Zap, Activity, Lock } from 'lucide-react';
@@ -18,14 +19,14 @@ function Dashboard({ onLogout, token }) {
 
   useEffect(() => {
     if (activeTab === 'overview' || activeTab === 'incidents') {
-      fetch("http://localhost:8000/api/v1/cloud/servers", {
+      fetch(`${API_BASE}/api/v1/cloud/servers`, {
         headers: { "Authorization": `Bearer ${token}` }
       })
       .then(res => res.json())
       .then(data => setStats(s => ({ ...s, nodes: data.length })))
       .catch(err => console.error(err));
       
-      fetch("http://localhost:8000/api/v1/incidents", {
+      fetch(`${API_BASE}/api/v1/incidents`, {
         headers: { "Authorization": `Bearer ${token}` }
       })
       .then(res => res.json())

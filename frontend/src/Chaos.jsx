@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Activity, Skull, Cpu, HardDrive, Network, AlertTriangle, Terminal } from 'lucide-react';
+import { API_BASE } from './config';
 
 export default function Chaos({ token }) {
   const [injecting, setInjecting] = useState(null);
@@ -12,7 +13,7 @@ export default function Chaos({ token }) {
     setLogs(prev => [...prev, `${stamp()} REQUEST: ${label}`]);
 
     try {
-      const res = await fetch(`http://localhost:8000/api/v1/incidents/chaos?fault_type=${faultType}`, {
+      const res = await fetch(`${API_BASE}/api/v1/incidents/chaos?fault_type=${faultType}`, {
         method: "POST",
         headers: { "Authorization": `Bearer ${token}` }
       });
