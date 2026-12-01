@@ -1,0 +1,25 @@
+---
+- name: Collect information for investigation (no changes are made)
+  hosts: "{{ target_host | default('all') }}"
+  become: true
+  tasks:
+    - name: System load and top processes
+      ansible.builtin.command: top -bn1
+      register: top_output
+      changed_when: false
+
+    - name: Memory and disk usage
+      ansible.builtin.shell: free -m && df -h
+      register: usage_output
+      changed_when: false
+
+    - name: Recent system log lines
+      ansible.builtin.command: journalctl --since "10 minutes ago" --no-pager -n 100
+      register: log_output
+      changed_when: false
+
+    - name: Show findings
+      ansible.builtin.debug:
+        msg:
+          - "{{ top_output.stdout_lines[:15] }}"
+          - "{{ usage_output.stdout_lines }}"

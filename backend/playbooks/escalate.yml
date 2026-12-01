@@ -1,0 +1,10 @@
+---
+# No automated change. The incident is handed to a human engineer.
+- name: Escalate the incident to the on-call engineer
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Record the escalation
+      ansible.builtin.debug:
+        msg: "Incident escalated. Manual investigation is required."

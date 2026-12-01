@@ -1,0 +1,28 @@
+---
+# Replacement of a failed node.
+# In Altrua SRE this step is carried out by the backend through the
+# Google Cloud Compute Engine API (see app/services/remediation.py).
+# The playbook documents the same steps for the operator.
+- name: Replace a failed node with a new instance
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    zone: us-central1-a
+    machine_type: e2-micro
+    failed_instance: "{{ target_host | default('unknown') }}"
+  tasks:
+    - name: Confirm that the failed node does not answer
+      ansible.builtin.uri:
+        url: "http://{{ failed_instance }}:9100/metrics"
+        timeout: 5
+      register: health_check
+      ignore_errors: true
+
+    - name: Create the replacement instance (Compute Engine API, Ubuntu 24.04)
+      ansible.builtin.debug:
+        msg: "compute.instances.insert  zone={{ zone }}  machine_type={{ machine_type }}"
+
+    - name: Record the new instance in the Altrua SRE fleet
+      ansible.builtin.debug:
+        msg: "New instance is saved in the fleet and the incident is closed"

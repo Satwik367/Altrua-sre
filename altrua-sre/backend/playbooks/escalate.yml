@@ -1,0 +1,8 @@
+---
+- name: Escalate Incident to Human SRE
+  hosts: localhost
+  connection: local
+  tasks:
+    - name: Log escalation event
+      ansible.builtin.debug:
+        msg: "AI confidence below threshold or operator escalated. Paging on-call SRE."

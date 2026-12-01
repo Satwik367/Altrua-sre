@@ -1,0 +1,8 @@
+---
+- name: Failover Application to Healthy Node
+  hosts: localhost
+  connection: local
+  tasks:
+    - name: Execute failover protocol
+      ansible.builtin.debug:
+        msg: "Executing failover protocol. Provisioning replacement node and rerouting traffic."

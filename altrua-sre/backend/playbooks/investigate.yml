@@ -1,0 +1,13 @@
+---
+- name: Investigate Node Health
+  hosts: all
+  tasks:
+    - name: Gather top CPU consuming processes
+      ansible.builtin.command: "ps aux --sort=-%cpu"
+      register: top_processes
+      changed_when: false
+
+    - name: Check disk space
+      ansible.builtin.command: "df -h"
+      register: disk_space
+      changed_when: false

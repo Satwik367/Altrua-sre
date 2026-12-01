@@ -1,0 +1,23 @@
+---
+- name: Restart the affected service
+  hosts: "{{ target_host | default('all') }}"
+  become: true
+  vars:
+    service_name: worker-queue
+  tasks:
+    - name: Show the processes using the most CPU and memory
+      ansible.builtin.command: ps -eo pid,ppid,cmd,%mem,%cpu --sort=-%cpu
+      register: process_list
+      changed_when: false
+
+    - name: Restart the service
+      ansible.builtin.service:
+        name: "{{ service_name }}"
+        state: restarted
+
+    - name: Wait before checking the service
+      ansible.builtin.pause:
+        seconds: 5
+
+    - name: Verify the service is running
+      ansible.builtin.service_facts:

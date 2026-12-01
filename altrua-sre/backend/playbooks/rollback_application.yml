@@ -1,0 +1,14 @@
+---
+- name: Rollback Application Release
+  hosts: all
+  become: yes
+  tasks:
+    - name: Record rollback initiation
+      ansible.builtin.debug:
+        msg: "Rolling back application to previous known-good version."
+
+    - name: Restart application service after rollback
+      ansible.builtin.service:
+        name: worker-queue
+        state: restarted
+      ignore_errors: yes

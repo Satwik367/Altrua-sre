@@ -1,0 +1,13 @@
+---
+- name: Restart Degraded Service
+  hosts: all
+  become: yes
+  tasks:
+    - name: Restart target application service
+      ansible.builtin.service:
+        name: worker-queue
+        state: restarted
+
+    - name: Verify service health
+      ansible.builtin.service_facts:
+      register: post_check

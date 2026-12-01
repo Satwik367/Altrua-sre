@@ -1,0 +1,15 @@
+---
+- name: Restart worker-queue service to recover from down server
+  hosts: first-instance
+  become: true
+  tasks:
+    - name: Restart worker-queue service
+      ansible.builtin.service:
+        name: worker-queue
+        state: restarted
+    - name: Verify worker-queue service is running
+      ansible.builtin.service_facts:
+      register: result
+    - name: Assert worker-queue is active
+      ansible.builtin.assert:
+        that: result.ansible_facts.services['worker-queue.service'].state == 'running'

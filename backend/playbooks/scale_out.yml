@@ -1,0 +1,23 @@
+---
+- name: Add capacity for the affected service
+  hosts: "{{ target_host | default('all') }}"
+  become: true
+  vars:
+    service_name: worker-queue
+    extra_workers: 1
+  tasks:
+    - name: Check current load
+      ansible.builtin.command: uptime
+      register: load_before
+      changed_when: false
+
+    - name: Start an additional worker instance
+      ansible.builtin.service:
+        name: "{{ service_name }}@{{ item }}"
+        state: started
+      loop: "{{ range(1, extra_workers + 1) | list }}"
+
+    - name: Verify load after scaling
+      ansible.builtin.command: uptime
+      register: load_after
+      changed_when: false

@@ -1,0 +1,21 @@
+---
+- name: Free disk space by clearing caches
+  hosts: "{{ target_host | default('all') }}"
+  become: true
+  tasks:
+    - name: Check disk usage before
+      ansible.builtin.command: df -h /
+      register: disk_before
+      changed_when: false
+
+    - name: Clear the package manager cache
+      ansible.builtin.apt:
+        autoclean: true
+
+    - name: Remove old journal logs (keep 2 days)
+      ansible.builtin.command: journalctl --vacuum-time=2d
+
+    - name: Check disk usage after
+      ansible.builtin.command: df -h /
+      register: disk_after
+      changed_when: false

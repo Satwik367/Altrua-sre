@@ -1,0 +1,27 @@
+---
+- name: Roll back the application to the previous release
+  hosts: "{{ target_host | default('all') }}"
+  become: true
+  vars:
+    service_name: worker-queue
+    releases_dir: /opt/app/releases
+    current_link: /opt/app/current
+  tasks:
+    - name: Find the previous release
+      ansible.builtin.shell: ls -1t {{ releases_dir }} | sed -n 2p
+      register: previous_release
+      changed_when: false
+
+    - name: Point the current link to the previous release
+      ansible.builtin.file:
+        src: "{{ releases_dir }}/{{ previous_release.stdout }}"
+        dest: "{{ current_link }}"
+        state: link
+
+    - name: Restart the service
+      ansible.builtin.service:
+        name: "{{ service_name }}"
+        state: restarted
+
+    - name: Verify the service is running
+      ansible.builtin.service_facts:

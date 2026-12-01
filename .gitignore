@@ -1,0 +1,26 @@
+# Secrets and local data: never commit these
+backend/gcp_key.json
+backend/.env
+backend/*.db
+backend/benchmark_results.csv
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+dist/
+
+# secrets & local data
+gcp_credentials.json
+*.json.key
+*.db
+.env
+.venv/
+
+gcp_key.json
+gcp_*.json
+*credentials*.json
